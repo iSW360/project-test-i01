@@ -1,3 +1,27 @@
+// 테마 전환 기능
+function toggleMode() {
+    const html = document.documentElement;
+    const btn = document.getElementById('modeBtn');
+    const currentTheme = html.getAttribute('data-theme');
+    const newTheme = currentTheme === 'light' ? 'dark' : 'light';
+
+    html.setAttribute('data-theme', newTheme);
+    btn.textContent = newTheme === 'light' ? '🌙 다크 모드' : '☀️ 라이트 모드';
+
+    // 선택한 테마 저장
+    localStorage.setItem('theme', newTheme);
+}
+
+// 페이지 로드 시 저장된 테마 적용
+window.onload = () => {
+    const savedTheme = localStorage.getItem('theme') || 'light';
+    const html = document.documentElement;
+    const btn = document.getElementById('modeBtn');
+
+    html.setAttribute('data-theme', savedTheme);
+    btn.textContent = savedTheme === 'light' ? '🌙 다크 모드' : '☀️ 라이트 모드';
+};
+
 function getColorClass(num) {
     if (num <= 10) return "yellow";
     if (num <= 20) return "blue";
